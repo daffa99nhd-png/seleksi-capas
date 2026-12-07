@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-merah: #D71920;
+  --color-merah-gelap: #A81117;
+  --color-merah-lembut: #FFF5F5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #1f2937;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+@keyframes flagWave {
+  0%, 100% {
+    transform: perspective(400px) rotateY(0deg) skewY(0deg);
+  }
+  25% {
+    transform: perspective(400px) rotateY(7deg) skewY(1.4deg);
+  }
+  50% {
+    transform: perspective(400px) rotateY(0deg) skewY(-0.8deg);
+  }
+  75% {
+    transform: perspective(400px) rotateY(-6deg) skewY(1.2deg);
+  }
+}
+
+@keyframes shimmerStrip {
+  0%, 100% {
+    opacity: 0.12;
+    transform: translateX(-8%);
+  }
+  50% {
+    opacity: 0.28;
+    transform: translateX(8%);
+  }
+}
+
+.animate-flag-wave {
+  animation: flagWave 4.5s ease-in-out infinite;
+  transform-origin: left center;
+}
+
+.animate-flag-sheen {
+  animation: shimmerStrip 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flag-wave,
+  .animate-flag-sheen {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-card {
+    box-shadow: none !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    page-break-inside: avoid;
+  }
+}

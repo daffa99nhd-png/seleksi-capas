@@ -1,0 +1,6 @@
+{
+  "name": "Paskibra Gunung Sindur",
+  "description": "Sistem Informasi Pendaftaran Calon Paskibra Kecamatan Gunung Sindur Kabupaten Bogor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

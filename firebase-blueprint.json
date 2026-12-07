@@ -1,0 +1,296 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Publicly scoped Firebase user profile metadata without PII or privilege escalation.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name of the authenticated user",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["participant", "admin"],
+          "description": "Role assigned to the user"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted committee administrator role record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "PortalPublicConfig": {
+      "title": "PortalPublicConfig",
+      "description": "Public portal metadata synced from Paskibra Gunung Sindur settings and 6 selection stages.",
+      "type": "object",
+      "properties": {
+        "statusPendaftaran": {
+          "type": "string",
+          "enum": ["DIBUKA", "BELUM_DIBUKA", "DITUTUP"]
+        },
+        "periodePendaftaran": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "totalPendaftar": {
+          "type": "integer"
+        },
+        "totalTerverifikasi": {
+          "type": "integer"
+        },
+        "stagesCount": {
+          "type": "integer"
+        },
+        "stageTitles": {
+          "type": "array",
+          "description": "Bounded list of the 6 official selection stage titles"
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "statusPendaftaran",
+        "periodePendaftaran",
+        "totalPendaftar",
+        "totalTerverifikasi",
+        "stagesCount",
+        "stageTitles",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    },
+    "AnnouncementDoc": {
+      "title": "AnnouncementDoc",
+      "description": "Official Paskibra Gunung Sindur announcement synced to Firestore.",
+      "type": "object",
+      "properties": {
+        "judul": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "kategori": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "ringkasan": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 350
+        },
+        "isi": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "tanggalPublish": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 30
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "judul",
+        "kategori",
+        "ringkasan",
+        "isi",
+        "tanggalPublish",
+        "isPublished",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ParticipantCloudSummary": {
+      "title": "ParticipantCloudSummary",
+      "description": "Owner-scoped registration summary without PII linked to a participant's Google UID.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "nomorRegistrasi": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "namaLengkap": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "namaSekolah": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "kelas": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "statusVerifikasiBerkas": {
+          "type": "string",
+          "enum": ["MENUNGGU", "TERVERIFIKASI", "DITOLAK"]
+        },
+        "statusAkhir": {
+          "type": "string",
+          "enum": ["MENUNGGU_HASIL", "LOLOS", "TIDAK_LOLOS"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "nomorRegistrasi",
+        "namaLengkap",
+        "namaSekolah",
+        "kelas",
+        "statusVerifikasiBerkas",
+        "statusAkhir",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ParticipantPrivateInfo": {
+      "title": "ParticipantPrivateInfo",
+      "description": "Isolated PII document under registrations/{uid}/private/contact.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "noWhatsapp": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 30
+        },
+        "desaKelurahan": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "email", "noWhatsapp", "desaKelurahan", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profiles without PII."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Committee administrator access registry keyed by Firebase UID."
+    },
+    "/portal_public/{configId}": {
+      "schema": { "$ref": "#/entities/PortalPublicConfig" },
+      "description": "Public portal metadata and 6-stage summary."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/AnnouncementDoc" },
+      "description": "Official Paskibra announcements published by committee admins."
+    },
+    "/registrations/{userId}": {
+      "schema": { "$ref": "#/entities/ParticipantCloudSummary" },
+      "description": "Participant registration summary synced to Cloud Firestore."
+    },
+    "/registrations/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/ParticipantPrivateInfo" },
+      "description": "Isolated PII subcollection for participant contact details."
+    }
+  }
+}
